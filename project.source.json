@@ -1,0 +1,702 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "score": [
+          "スコア",
+          0
+        ]
+      },
+      "lists": {},
+      "broadcasts": {
+        "collected": "星を取った"
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "sounds": [],
+      "volume": 100,
+      "blocks": {
+        "stage-hat": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "stage-score",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": [
+              "星を取った",
+              "collected"
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 40,
+          "y": 40
+        },
+        "stage-score": {
+          "opcode": "data_changevariableby",
+          "next": "stage-flash",
+          "parent": "stage-hat",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                4,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "スコア",
+              "score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "stage-flash": {
+          "opcode": "looks_seteffectto",
+          "next": "stage-wait",
+          "parent": "stage-score",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                4,
+                "30"
+              ]
+            ]
+          },
+          "fields": {
+            "EFFECT": [
+              "BRIGHTNESS",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "stage-wait": {
+          "opcode": "control_wait",
+          "next": "stage-clear",
+          "parent": "stage-flash",
+          "inputs": {
+            "DURATION": [
+              1,
+              [
+                5,
+                "0.1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "stage-clear": {
+          "opcode": "looks_cleargraphiceffects",
+          "next": null,
+          "parent": "stage-wait",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        }
+      },
+      "costumes": [
+        {
+          "name": "夜空",
+          "bitmapResolution": 1,
+          "dataFormat": "svg",
+          "assetId": "d780e4dbb2155c2940dabc6752d5605f",
+          "md5ext": "d780e4dbb2155c2940dabc6752d5605f.svg",
+          "rotationCenterX": 240,
+          "rotationCenterY": 180
+        }
+      ],
+      "layerOrder": 0,
+      "tempo": 60,
+      "videoTransparency": 50,
+      "videoState": "on",
+      "textToSpeechLanguage": null
+    },
+    {
+      "isStage": false,
+      "name": "ほし",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "comments": {},
+      "currentCostume": 0,
+      "sounds": [],
+      "volume": 100,
+      "blocks": {
+        "star-hat": {
+          "opcode": "event_whenflagclicked",
+          "next": "star-reset",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 40,
+          "y": 40
+        },
+        "star-reset": {
+          "opcode": "data_setvariableto",
+          "next": "star-place",
+          "parent": "star-hat",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "スコア",
+              "score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-place": {
+          "opcode": "motion_gotoxy",
+          "next": "star-loop",
+          "parent": "star-reset",
+          "inputs": {
+            "X": [
+              1,
+              [
+                4,
+                "140"
+              ]
+            ],
+            "Y": [
+              1,
+              [
+                4,
+                "-90"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-loop": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "star-place",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "star-if"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-if": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "star-loop",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "star-touch"
+            ],
+            "SUBSTACK": [
+              2,
+              "star-score"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-score": {
+          "opcode": "data_changevariableby",
+          "next": "star-send",
+          "parent": "star-if",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                4,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "スコア",
+              "score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-send": {
+          "opcode": "event_broadcast",
+          "next": "star-move",
+          "parent": "star-score",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "星を取った",
+                "collected"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-move": {
+          "opcode": "motion_goto",
+          "next": null,
+          "parent": "star-send",
+          "inputs": {
+            "TO": [
+              1,
+              "star-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-touch": {
+          "opcode": "sensing_touchingobject",
+          "next": null,
+          "parent": "star-if",
+          "inputs": {
+            "TOUCHINGOBJECTMENU": [
+              1,
+              "star-touch-menu"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "star-touch-menu": {
+          "opcode": "sensing_touchingobjectmenu",
+          "next": null,
+          "parent": "star-touch",
+          "inputs": {},
+          "fields": {
+            "TOUCHINGOBJECTMENU": [
+              "プレイヤー",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "star-menu": {
+          "opcode": "motion_goto_menu",
+          "next": null,
+          "parent": "star-move",
+          "inputs": {},
+          "fields": {
+            "TO": [
+              "_random_",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        }
+      },
+      "costumes": [
+        {
+          "name": "ほし",
+          "bitmapResolution": 1,
+          "dataFormat": "svg",
+          "assetId": "aff465d33299d5a1f6567761e5ae5d2c",
+          "md5ext": "aff465d33299d5a1f6567761e5ae5d2c.svg",
+          "rotationCenterX": 28,
+          "rotationCenterY": 28
+        }
+      ],
+      "layerOrder": 1,
+      "visible": true,
+      "x": 140,
+      "y": -90,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "don't rotate"
+    },
+    {
+      "isStage": false,
+      "name": "プレイヤー",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "comments": {},
+      "currentCostume": 0,
+      "sounds": [],
+      "volume": 100,
+      "blocks": {
+        "player-hat": {
+          "opcode": "event_whenflagclicked",
+          "next": "player-place",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 40,
+          "y": 40
+        },
+        "player-place": {
+          "opcode": "motion_gotoxy",
+          "next": "player-loop",
+          "parent": "player-hat",
+          "inputs": {
+            "X": [
+              1,
+              [
+                4,
+                "-120"
+              ]
+            ],
+            "Y": [
+              1,
+              [
+                4,
+                "-90"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "player-loop": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "player-place",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "right-if"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "right-if": {
+          "opcode": "control_if",
+          "next": "left-if",
+          "parent": "player-loop",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "right-key"
+            ],
+            "SUBSTACK": [
+              2,
+              "right-go"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "right-go": {
+          "opcode": "motion_changexby",
+          "next": null,
+          "parent": "right-if",
+          "inputs": {
+            "DX": [
+              1,
+              [
+                4,
+                "6"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "left-if": {
+          "opcode": "control_if",
+          "next": "up-if",
+          "parent": "right-if",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "left-key"
+            ],
+            "SUBSTACK": [
+              2,
+              "left-go"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "left-go": {
+          "opcode": "motion_changexby",
+          "next": null,
+          "parent": "left-if",
+          "inputs": {
+            "DX": [
+              1,
+              [
+                4,
+                "-6"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "up-if": {
+          "opcode": "control_if",
+          "next": "down-if",
+          "parent": "left-if",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "up-key"
+            ],
+            "SUBSTACK": [
+              2,
+              "up-go"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "up-go": {
+          "opcode": "motion_changeyby",
+          "next": null,
+          "parent": "up-if",
+          "inputs": {
+            "DY": [
+              1,
+              [
+                4,
+                "6"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "down-if": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "up-if",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "down-key"
+            ],
+            "SUBSTACK": [
+              2,
+              "down-go"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "down-go": {
+          "opcode": "motion_changeyby",
+          "next": null,
+          "parent": "down-if",
+          "inputs": {
+            "DY": [
+              1,
+              [
+                4,
+                "-6"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "right-key": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "right-if",
+          "inputs": {
+            "KEY_OPTION": [
+              1,
+              "right-option"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "right-option": {
+          "opcode": "sensing_keyoptions",
+          "next": null,
+          "parent": "right-key",
+          "inputs": {},
+          "fields": {
+            "KEY_OPTION": [
+              "right arrow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "left-key": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "left-if",
+          "inputs": {
+            "KEY_OPTION": [
+              1,
+              "left-option"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "left-option": {
+          "opcode": "sensing_keyoptions",
+          "next": null,
+          "parent": "left-key",
+          "inputs": {},
+          "fields": {
+            "KEY_OPTION": [
+              "left arrow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "up-key": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "up-if",
+          "inputs": {
+            "KEY_OPTION": [
+              1,
+              "up-option"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "up-option": {
+          "opcode": "sensing_keyoptions",
+          "next": null,
+          "parent": "up-key",
+          "inputs": {},
+          "fields": {
+            "KEY_OPTION": [
+              "up arrow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "down-key": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "down-if",
+          "inputs": {
+            "KEY_OPTION": [
+              1,
+              "down-option"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "down-option": {
+          "opcode": "sensing_keyoptions",
+          "next": null,
+          "parent": "down-key",
+          "inputs": {},
+          "fields": {
+            "KEY_OPTION": [
+              "down arrow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        }
+      },
+      "costumes": [
+        {
+          "name": "プレイヤー",
+          "bitmapResolution": 1,
+          "dataFormat": "svg",
+          "assetId": "755c6ea9d4a0bfa4d1516cd2106f03c6",
+          "md5ext": "755c6ea9d4a0bfa4d1516cd2106f03c6.svg",
+          "rotationCenterX": 30,
+          "rotationCenterY": 32
+        }
+      ],
+      "layerOrder": 2,
+      "visible": true,
+      "x": -120,
+      "y": -90,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "don't rotate"
+    }
+  ],
+  "monitors": [
+    {
+      "id": "score",
+      "mode": "large",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "スコア"
+      },
+      "spriteName": null,
+      "value": 0,
+      "width": 0,
+      "height": 0,
+      "x": 5,
+      "y": 5,
+      "visible": true,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    }
+  ],
+  "extensions": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "0.2.0",
+    "agent": ""
+  }
+}
